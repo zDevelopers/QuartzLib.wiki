@@ -1,9 +1,9 @@
-# Getting started
+**Getting started**
 
 - [[Installation]]
 - [JavaDoc](http://jenkins.carrade.eu/job/zLib/javadoc/)
 
-# Components
+**Components**
 
 - [[Commands]]
 - [[Configuration]]
@@ -11,6 +11,6 @@
 - [[Sidebars]]
 - [[Workers]]
 
-# Tools
+**Tools**
 
 - [[Tools overview|Tools]]
