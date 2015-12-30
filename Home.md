@@ -6,4 +6,4 @@ For the `master` branch:
  - [builds available here](http://jenkins.carrade.eu/job/zLib/);
  - [JavaDoc auto-generated here](http://jenkins.carrade.eu/job/zLib/javadoc/).
 
-This wiki contains some tutorial to describe how the zLib works and how to use it.
+This wiki contains some tutorials to describe how the zLib works and how to use it.
