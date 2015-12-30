@@ -43,7 +43,7 @@ Method|Description
 `error(String message)`|To be called if something bad happens.
 `throwInvalidArgument(String reason) `|To be called if an argument is invalid (explain why with `reason`).
 `playerSender()`|Returns the sender casted to `Player` or throws a `CommandException` with the reason `COMMANDSENDER_EXPECTED_PLAYER`.
-`getBooleanParameter(int index)`<br />`getDoubleParameter(int index) `<br />`getFloatParameter(int index)`<br />`getIntegerParameter(int index)`<br />`getLongParameter(int index)`<br />`getEnumParameter(int index, Class<T> enumType)` |Returns the parameter at the given index casted to the required type, and throws a `CommandException` with the reason `INVALID_PARAMETERS` if it's not possible.  
+`getBooleanParameter(int i)`<br />`getDoubleParameter(int i) `<br />`getFloatParameter(int i)`<br />`getIntegerParameter(int i)`<br />`getLongParameter(int i)`<br />`getEnumParameter(int i, Class<T> type)` |Returns the parameter at the given index casted to the required type, and throws a `CommandException` with the reason `INVALID_PARAMETERS` if it's not possible.  
  
 
 ## Registering commands
@@ -58,5 +58,18 @@ Commands.register("toaster", AwesomeCommand.class, AnotherCommand.class);
 ## Writing documentation
 
 This component auto-generates the user documentation of the commands, through a description when the command is executed without subcommand and an auto-generated `help` subcommand.
+
+### Preview
+
+These preview comes from a real plugin (SpectatorPlus).
+
+* **Command executed without sub-command** (`/command`)
+  ![Command executed without sub-command](http://raw.carrade.eu/s/1451482016.png)
+* **Sub-commands global help** (`/command help`)
+  ![Help sub-command](http://raw.carrade.eu/s/1451482267.png)
+* **Detailed help of a sub-command** (`/command help subcommand`)
+  ![Help of a command](http://raw.carrade.eu/s/1451485163.png)
+
+### Writing files
 
 This said, the documentation does not comes from no-where: the help texts are wrote in a `help` subdirectory of your `resources` directory (next to the `plugin.yml` file).
