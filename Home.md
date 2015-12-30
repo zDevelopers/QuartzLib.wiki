@@ -1,4 +1,4 @@
-# zLib Wiki [![Build Status](http://jenkins.carrade.eu/job/zLib/badge/icon)](http://jenkins.carrade.eu/job/zLib/)
+# zLib wiki [![Build Status](http://jenkins.carrade.eu/job/zLib/badge/icon)](http://jenkins.carrade.eu/job/zLib/)
 
 The zLibrary (or zLib) is a helper library for Bukkit plugins development, providing useful tools for small and big tasks, to fill the gaps of the Bukkit API.
 
