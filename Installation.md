@@ -1,6 +1,7 @@
 You'll need approximately two minutes to integrate the zLibrary inside your plugin, if you are using Maven already.
 
-Currently, the zLib requires **Java 7** or later, **Bukkit 1.8.3** or later. This document explains how to install the zLib if you are using **Maven**, but it works too with other system, as long as a shading-like feature is present.
+Currently, the zLib requires **Java 7** or later, **Bukkit 1.8.3** or later. This document explains how to install the zLib if you are using **Maven**, but it works too with other system, as long as a shading-like feature is present.  
+ 
 
 ## Integration of the library files inside your plugin
 
@@ -66,14 +67,25 @@ Currently, the zLib requires **Java 7** or later, **Bukkit 1.8.3** or later. Thi
    
    ```bash
    mvn clean install
-   ```
+   ```  
+ 
 
 ## Library & components auto-loading
 
-Currently, there is only one simple way to integrate this library. The zLib provides his own version of the `JavaPlugn` main class, to semi-automatically load and unload the zLib components and core.
+Currently, there is only one simple way to integrate this library. The zLib provides [his own version](http://jenkins.carrade.eu/job/zLib/javadoc/index.html?fr/zcraft/zlib/core/ZPlugin.html) of the `JavaPlugin` main class, to semi-automatically load and unload the zLib components and core.
 
-1. in your main class, replace `extends JavaPlugin` with `extends ZPlugin` (in `fr.zcraft.zlib.core.ZPlugin`);
-2. use inside `onEnable()` the [`loadComponents`](http://jenkins.carrade.eu/job/zLib/javadoc/index.html?fr/zcraft/zlib/core/ZPlugin.html) method to load the components you will use. Example:
+1. In your main class, replace `extends JavaPlugin` with `extends ZPlugin` (in `fr.zcraft.zlib.core.ZPlugin`).
+    
+    ```java
+    import fr.zcraft.zlib.core.ZPlugin;
+    
+    public class Toaster extends ZPlugin
+    {
+        // ...
+    }
+    ```
+    
+2. Use inside `onEnable()` the [`loadComponents`](http://jenkins.carrade.eu/job/zLib/javadoc/index.html?fr/zcraft/zlib/core/ZPlugin.html) method to load the components you will use.
     
     ```java
     @Override
@@ -81,7 +93,26 @@ Currently, there is only one simple way to integrate this library. The zLib prov
     {
         loadComponents(Gui.class, Commands.class, SidebarScoreboard.class);
     }
-    ```
+    ```  
+ 
 
-**A note about overriden methods**  
-The zLibrary overrides the `onLoad` and `onDisable` methods. If your plugin use them, you **have to** call `super.onLoad()` at the *beginning* of `onLoad`, and `super.onDisable()` at the *end* of `onDisable()`.
+#### A note about overridden methods
+
+The zLibrary overrides the `onLoad` and `onDisable` methods.  
+If your plugin use them, you **have to** call `super.onLoad()` and `super.onDisable()` like this.
+
+```java
+@Override
+public void onLoad()
+{
+    super.onLoad();
+    // Your code, placed after.
+}
+
+@Override
+public void onDisable()
+{
+    // Your code, placed before.
+    super.onDisable();
+}
+```
