@@ -59,7 +59,7 @@ You can also register shortcut to some subcommands through a simple command; as 
 Commands.registerShortcut("toaster", AwesomeCommand.class, "awesome", "aw");
 ```
 
-**Warning!** All the main commands must be registered in the `plugin.yml` file, or an `IllegalStateException` will be thrown.
+**Warning!** All the main commands must be registered in the `plugin.yml` file, or an `IllegalStateException` will be thrown.  
 *Here, `/toaster` and `/awesome` have to be explicitely registered, as `/aw` is registered as an alias.*  
  
 
