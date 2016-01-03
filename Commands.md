@@ -54,12 +54,13 @@ When the subcommands are ready, you'll have to register them like this.
 Commands.register("toaster", AwesomeCommand.class, AnotherCommand.class);
 ```
 
-You can also register shortcut to some subcommands through a simple command; as example, this will execute `/toaster awesome` while executing `/awesome` or `/aw`:
+You can also register shortcut to some subcommands through a simple command; as example, this will execute `/toaster awesomeness` while executing `/awesome` or `/aw`:
 ```java
 Commands.registerShortcut("toaster", AwesomeCommand.class, "awesome", "aw");
 ```
 
-**Warning!** All the commands must be registered in the `plugin.yml` file, or an `IllegalStateException` will be thrown.  
+**Warning!** All the main commands must be registered in the `plugin.yml` file, or an `IllegalStateException` will be thrown.
+*Here, `/toaster` and `/awesome` have to be explicitely registered, as `/aw` is registered as an alias.*  
  
 
 ## Writing documentation
