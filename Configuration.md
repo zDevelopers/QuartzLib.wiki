@@ -252,3 +252,44 @@ The [`ConfigurationList<?>`](https://jenkins.carrade.eu/job/zLib/javadoc/index.h
 for (String item : Config.MY_LIST)
     // Do something...
 ```
+
+## Maps in the configuration
+
+Maps are for YAML structures like this:
+```yaml
+map:
+    key: 1.5
+    key2: 45.2
+```
+where the keys and values can be changed by the user. The keys can be a string or anything that can be extracted fron a string. The value can be either a simple value (like the ones of `item`), or a section.
+
+Translation in the code:
+
+```java
+public static ConfigurationMap<String, Float> MAP = map("map", String.class, Float.class);
+```
+Or with a section instead:
+```yaml
+map:
+    key:
+        item1: value
+        item2: value
+    key2:
+        item1: value
+        item2: value
+```
+```java
+public static ConfigurationMap<String, MapSection> MAP = map("map", String.class, MapSection.class);
+
+public static class MapSection extends ConfigurationSection
+{
+    public static ConfigurationItem<String> ITEM_1 = item("item1", "value");
+    public static ConfigurationItem<String> ITEM_2 = item("item2", "value");
+}
+```
+
+The `ConfigurationMap<?, ?>` objects implements the `Map<?, ?>` and `Iterable<Map.Entry<?, ?>>` interfaces, so you can list the values stored like this:
+```java
+for (Map.Entry<String, MapSection> entry : Config.MAP)
+    // Do something...
+```
