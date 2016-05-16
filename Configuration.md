@@ -45,6 +45,11 @@ public final class Config extends Configuration
 }
 ```
 
+For everything to work, load this class in your main plugin class:
+```java
+loadComponents(Config.class);
+```
+
 ## Configuration entries
 
 Then you add the configuration entries. The idea is to add a public and static field per entry, the data type being a [`ConfigurationItem<?>`](https://jenkins.carrade.eu/job/zLib/javadoc/index.html?fr/zcraft/zlib/components/configuration/ConfigurationItem.html).
@@ -221,3 +226,29 @@ This kind of class is a bit harder to write, but it comes with some advantages.
     ```java
     final float sawPercentage = Config.SAW.PERCENTAGE_BREAKING.get();
     ```
+
+## Lists in the configuration
+
+To retrieve configurations like this:
+
+```yaml
+my-list:
+  - Item 1
+  - Item 2
+```
+...create an entry like this. Note the `ConfigurationList` instead of `ConfigurationItem`, and the `list` method after.
+```java
+import static fr.zcraft.zlib.components.configuration.ConfigurationItem.list;
+
+public final class Config extends Configuration
+{
+    public static ConfigurationList<String> MY_LIST = list("my-list", String.class);
+}
+```
+The type parameter of `ConfigurationList<?>` is the data type of the items in the list (here, strings). You also have to give the data type again in the `list` method, due to Java limitations.
+
+The [`ConfigurationList<?>`](https://jenkins.carrade.eu/job/zLib/javadoc/index.html?fr/zcraft/zlib/components/configuration/ConfigurationList.html) class implements the `List<?>` and `Iterable<?>` interfaces, so you can use them like this:
+```java
+for (String item : Config.MY_LIST)
+    // Do something...
+```
