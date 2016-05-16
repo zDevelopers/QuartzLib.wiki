@@ -98,8 +98,8 @@ Currently, there is only one simple way to integrate this library. The zLib prov
 
 #### A note about overridden methods
 
-The zLibrary overrides the `onLoad` and `onDisable` methods.  
-If your plugin use them, you **have to** call `super.onLoad()` and `super.onDisable()` like this.
+The zLibrary overrides the `onLoad` method.  
+If your plugin uses it you **have to** call `super.onLoad()` like this.
 
 ```java
 @Override
@@ -107,12 +107,5 @@ public void onLoad()
 {
     super.onLoad();
     // Your code, placed after.
-}
-
-@Override
-public void onDisable()
-{
-    // Your code, placed before.
-    super.onDisable();
 }
 ```
