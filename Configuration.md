@@ -288,7 +288,7 @@ public static class MapSection extends ConfigurationSection
 }
 ```
 
-The [`ConfigurationMap<?, ?>`](https://jenkins.carrade.eu/job/zLib/javadoc/index.html?fr/zcraft/zlib/components/configuration/ConfigurationMap.html) objects implements the `Map<?, ?>` and `Iterable<Map.Entry<?, ?>>` interfaces, so you can list the values stored like this:
+The [`ConfigurationMap<?, ?>`](https://jenkins.carrade.eu/job/zLib/javadoc/index.html?fr/zcraft/zlib/components/configuration/ConfigurationMap.html) objects implements the `Map<?,?>` and `Iterable<Map.Entry<?,?>>` interfaces, so you can list the values stored like this:
 ```java
 for (Map.Entry<String, MapSection> entry : Config.MAP)
     // Do something...
