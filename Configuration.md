@@ -14,7 +14,7 @@ Using zLib, you transform this...
 final Achievement achievement;
 try
 {
-    achievement = Achievement.valueOf(MainPluginClass.get().getConfig().getString("my_section.achievement", "OPEN_INVENTORY");
+    achievement = Achievement.valueOf(MainPluginClass.getInstance().getConfig().getString("my_section.achievement", "OPEN_INVENTORY");
 }
 catch (IllegalArgumentException e)
 {
@@ -28,3 +28,34 @@ final Achievement achievement = Config.MY_SECTION.ACHIEVEMENT.get();
 ```
 
 Better, eh?
+
+# Writing the configuration class
+
+Behind the scenes, there is a class storing the configuration scheme.  
+Here is the only small inconvenient of this configuration management: you have to duplicate the config in both the `config.yml` file and this class. But it's a small task, plus a tool exist to generate the configuration class from the `config.yml` (we'll talk about this later).
+
+You'll have to write a class extending the [`Configuration`](https://jenkins.carrade.eu/job/zLib/javadoc/index.html?fr/zcraft/zlib/components/configuration/Configuration.html) class. Let's call this class `Config`.
+
+```java
+import fr.zcraft.zlib.components.configuration.Configuration;
+
+public final class Config extends Configuration
+{
+
+}
+```
+
+Then you add the configuration entries. The idea is to add a public and static field per entry, the data type being a [`ConfigurationItem<?>`](https://jenkins.carrade.eu/job/zLib/javadoc/index.html?fr/zcraft/zlib/components/configuration/ConfigurationItem.html).
+
+```java
+import fr.zcraft.zlib.components.configuration.Configuration;
+import fr.zcraft.zlib.components.configuration.ConfigurationItem;
+
+// I highly recommend to import this statically
+import static fr.zcraft.zlib.components.configuration.ConfigurationItem.item;
+
+public final class Config extends Configuration
+{
+    public static ConfigurationItem<String> MY_CONFIG = item("my_config", "default value");
+}
+```
