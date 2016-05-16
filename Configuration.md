@@ -45,6 +45,8 @@ public final class Config extends Configuration
 }
 ```
 
+## Configuration entries
+
 Then you add the configuration entries. The idea is to add a public and static field per entry, the data type being a [`ConfigurationItem<?>`](https://jenkins.carrade.eu/job/zLib/javadoc/index.html?fr/zcraft/zlib/components/configuration/ConfigurationItem.html).
 
 ```java
@@ -59,3 +61,163 @@ public final class Config extends Configuration
     public static ConfigurationItem<String> MY_CONFIG = item("my_config", "default value");
 }
 ```
+
+Here I created a `String` configuration item, related to the key `my_config` in the `config.yml` file. Using it like this will return the value as a `String` from the configuration file, or `"default value"` if the key is missing.
+
+```java
+final String value = Config.MY_CONFIG.get();
+```
+
+## Referencing sub-keys
+
+Let's say you have this configuration file:
+
+```yaml
+title: My title
+display-as:
+    scoreboard: true
+    action-bar: true
+```
+
+You can write the `Config` class in two different ways. The most intuitive one is to reference the sub-keys with the dot notation, just like Bukkit:
+
+```java
+public final class Config extends Configuration
+{
+    public static ConfigurationItem<String> TITLE = item("title", "My title");
+    public static ConfigurationItem<Boolean> DISPLAY_AS_SCOREBOARD = item("display-as.scoreboard", true);
+    public static ConfigurationItem<Boolean> DISPLAY_AS_ACTION_BAR = item("display-as.action-bar", true);
+}
+```
+But you can also use sub-classes, like this:
+```java
+import fr.zcraft.zlib.components.configuration.Configuration;
+import fr.zcraft.zlib.components.configuration.ConfigurationItem;
+import fr.zcraft.zlib.components.configuration.ConfigurationSection;
+
+import static fr.zcraft.zlib.components.configuration.ConfigurationItem.item;
+import static fr.zcraft.zlib.components.configuration.ConfigurationItem.section;
+
+public final class Config extends Configuration
+{
+    public static final ConfigurationItem<String> TITLE = item("title", "My title");
+
+    public static final DisplayAsSection DISPLAY_AS = section("display-as", DisplayAsSection.class);
+    public static class DisplayAsSection  extends ConfigurationSection
+    {
+        public ConfigurationItem<Boolean> SCOREBOARD = item("scoreboard", true);
+        public ConfigurationItem<Boolean> ACTION_BAR = item("action-bar", true);
+    }
+}
+```
+The `section` method is used to identify the `DISPLAY_AS` attribute as a section. The string is the section key in the `config.yml` file, and the class is a reference to the sub-class defining the configuration in this section.
+
+The sub-classes have to extend `ConfigurationSection`, and its members are not `static`; excepted that, it's the same as before. You also don't have to mention the parent section in a configuration class (I wrote `item("scoreboard", true);` instead of `item("display-as.scoreboard", true);`).
+
+To access fields defined like this, it's really simple (and readable):
+```java
+final Boolean displayAsScoreboard = Config.DISPLAY_AS.SCOREBOARD.get();
+```
+
+### Advantages of sub-keys references using sub-classes
+
+This kind of class is a bit harder to write, but it comes with some advantages.
+
+1. You can **reuse the configuration sections**.  
+    See this configuration file (inspired by [BelovedBlocks](https://github.com/zDevelopers/BelovedBlocks/)):
+    
+    ```yaml
+    oak:
+        name: "Oak"
+        craftable: true
+        itemGlow: true
+    birch:
+        name: "Oak"
+        craftable: true
+        itemGlow: true
+    # ...
+    ```
+
+    You can of course repeat the sections, but you can also write something like this:
+
+    ```java
+    public final class Config extends Configuration
+    {
+        public final BlockSection OAK = section("oak", BlockSection.class);
+        public final BlockSection BIRCH = section("birch", BlockSection.class);
+        // And 10 more if you want
+
+        static public class BlockSection extends ConfigurationSection
+        {
+            public final ConfigurationItem<String> NAME = item("name", String.class);
+            public final ConfigurationItem<Boolean> CRAFTABLE = item("craftable", true);
+            public final ConfigurationItem<Boolean> GLOW = item("itemGlow", true);
+        }
+    }
+    ```
+
+2. You can **extend configuration sections**.  
+    Now we will use this `config.yml` (inspired by [BelovedBlocks](https://github.com/zDevelopers/BelovedBlocks/) too):
+
+    ```yaml
+    oak:
+        name: "Oak"
+        craftable: true
+        itemGlow: true
+        amountCrafted: 4
+    birch:
+        name: "Birch"
+        craftable: true
+        itemGlow: true
+        amountCrafted: 4
+    # ...
+    stonecutter:
+        name: "Stonecutter"
+        craftable: true
+        itemGlow: true
+        usageInLore: true
+        percentageBreaking: 0.1
+    saw:
+        name: "Saw"
+        craftable: true
+        itemGlow: true
+        usageInLore: true
+        percentageBreaking: 0.1
+    ```
+
+    You can use inheritance mechanisms to write less code and avoid duplicates:
+
+    ```java
+    public final class Config extends Configuration
+    {
+        public final BlockSection OAK = section("oak", BlockSection.class);
+        public final BlockSection BIRCH = section("birch", BlockSection.class);
+        // And 10 more if you want
+
+        public final ToolSection STONE_CUTTER = section("stonecutter", ToolSection.class);
+        public final ToolSection SAW = section("saw", ToolSection.class);
+        // Same here
+
+        static public class ItemSection extends ConfigurationSection
+        {
+            public final ConfigurationItem<String> NAME = item("name", String.class);
+            public final ConfigurationItem<Boolean> CRAFTABLE = item("craftable", true);
+            public final ConfigurationItem<Boolean> GLOW = item("itemGlow", true);
+        }
+
+        static public class BlockSection extends ItemSection
+        {
+            public final ConfigurationItem<String> AMOUNT_CRAFTED = item("amountCrafted", String.class);
+        }
+
+        static public class ToolSection extends ItemSection
+        {
+            public final ConfigurationItem<Boolean> USAGE_IN_LORE = item("usageInLore", true);
+            public final ConfigurationItem<Float> PERCENTAGE_BREAKING = item("percentageBreaking", 0.1f);
+        }
+    ```
+    And from the user point of view, it's still the same.
+
+    ```java
+    final float sawPercentage = Config.SAW.PERCENTAGE_BREAKING.get();
+    ```
