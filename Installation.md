@@ -94,7 +94,10 @@ Currently, there is only one simple way to integrate this library. The zLib prov
         loadComponents(Gui.class, Commands.class, SidebarScoreboard.class);
     }
     ```  
- 
+
+The `loadComponents` method is the standard way to load the classes (components) used in your plugin. It's a generic tool to load zLib components (GUIs, sidebars...), but also your owns.  
+In the zLib components wiki pages, the component class to load through this method will always be given.
+
 
 #### A note about overridden methods
 
