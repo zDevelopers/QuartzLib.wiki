@@ -1,7 +1,7 @@
 **Getting started**
 
 - [[Installation]]
-- [JavaDoc](http://jenkins.carrade.eu/job/zLib/javadoc/)  
+- [JavaDoc](https://jenkins.carrade.eu/job/zLib/javadoc/)  
  
 
 **Components**
