@@ -312,6 +312,12 @@ public static ConfigurationItem<Material> MY_MATERIAL = item("my-material", Mate
 public static ConfigurationItem<Achievement> MY_ACHIEVEMENT = item("my-achievement", Achievement.OPEN_INVENTORY);
 ```
 
+Or this:
+
+```java
+public static ConfigurationItem<ItemStack> MY_ITEM = item("my-item", new ItemStack(Material.STONE, 2));
+```
+
 Or even this:
 
 ```java
@@ -319,3 +325,102 @@ public static ConfigurationItem<MyCustomObject> MY_OBJECT = item("my-object", ne
 ```
 
 This is where things get interesting.
+
+
+## A Configuration Value Handler?
+
+Behind the scenes, a Configuration Value Handler is what is used to transform a raw value retrieved from the Bukkit configuration accessor to an exploitable, validated value.  
+It's a simple static method taking a single parameter (retrieved from the config through Bukkit) and returning a parsed and transformed object of the right type (either simple like a `Double` or more complex like an `ItemStack`).
+
+
+## The built-in handlers
+
+We created a few handlers for usual data types, avoiding you to reimplement them.
+
+<table>
+<tr><th><strong>Data type</strong></th><th>Configuration example</th></tr>
+<tr>
+    <td>
+        <strong>All standard data types.</strong>
+        <ul>
+            <li><code>Boolean</code></li>
+            <li><code>Byte</code></li>
+            <li><code>Short</code></li>
+            <li><code>Integer</code></li>
+            <li><code>Long</code></li>
+            <li><code>Float</code></li>
+            <li><code>Double</code></li>
+            <li><code>Char</code></li>
+            <li><code>String</code></li>
+        </ul>
+    </td>
+    <td><em>Extracted using the <code>[Type].parse[Type](Object)</code> methods, or <code>toString</code> for strings-related types.</em></td>
+</tr>
+<tr>
+    <td>
+        <strong>Any <code>Enum</code>.</strong><br />
+        <em>Using <code>Enum.valueOf(String)</code> after dash and spaces replacement by underscores, and upper-casing.</em>
+    </td>
+    <td><pre lang="yaml">material: DIRT
+achievement: mine wood
+your-custom-enum: a value</pre></td>
+</tr>
+<tr>
+    <td>
+        <strong>A <code>Locale</code>.</strong><br />
+        <em>Using <code><a href="http://docs.oracle.com/javase/7/docs/api/index.html?java/util/Locale.Builder.html">Locale.Builder</a>.setLanguageTag(String)</code></em>
+    </td>
+    <td><pre lang="yaml">lang: fr_FR</pre></td>
+</tr>
+<tr>
+    <td>
+        <strong>A Bukkit <code>Vector</code>.</strong><br />
+        <em>Use them to retrieve a location.</em>
+    </td>
+    <td>Either:
+<pre lang="yaml">vector: 15,65,-128</pre>
+or:
+<pre lang="yaml">vector:
+    x: 15
+    y: 65
+    z: -128</pre>
+<em>(Fields are optional and default to <code>0</code> in the second format.)</em></td>
+</tr>
+<tr>
+    <td>
+        <strong>An <code>Enchantment</code>.</strong><br />
+        <em>As they are not technically an <code>Enum</code>.</em>
+    </td>
+    <td><pre lang="yaml">enchantment: damage_undead</pre></td>
+</tr>
+<tr>
+    <td>
+        <strong>An <code>ItemStack</code>.</strong>
+    </td>
+    <td><pre lang="yaml">item:
+    type: cake block  # Only required field
+    amount: 12  # Defaults to 0
+    data: 1
+
+    title: "The Lie"
+    lore:
+      - Line 1 of the lore
+      - Line 2 of the lore
+
+    glow: true  # Adds a fake enchant to have a glowing item
+    hideAttributes: true  # Hides all the item attributes in the tooltip
+
+    enchantments:
+        damage_all: 2
+        depth_strider: 3
+
+    # Below: only for the Potion type
+
+    effect: fire resistance   # Required
+    level: 2   # Defaults to 1
+    splash: true   # Defaults to false
+    extended: true   # Defaults to false
+</pre>
+<em>(<a href="https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/enchantments/Enchantment.html">Enchantment names</a> — <a href="https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/potion/PotionType.html">Potion effect names</a>)</em></td>
+</tr>
+</table>
