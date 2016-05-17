@@ -1,4 +1,4 @@
-This component simplifies the management of commands with sub-commands and aliases.
+This component centralizes the configuration of your application, providing simple access and automatic parsing.
 
 <table>
 <tr><td><strong>Documentation</strong></td><td><a href="http://jenkins.carrade.eu/job/zLib/javadoc/index.html?fr/zcraft/zlib/components/configuration/package-summary.html">JavaDoc</a></td></tr>
