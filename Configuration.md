@@ -261,7 +261,7 @@ map:
     key: 1.5
     key2: 45.2
 ```
-where the keys and values can be changed by the user. The keys can be a string or anything that can be extracted fron a string. The value can be either a simple value (like the ones of `item`), or a section.
+where the keys and values can be changed by the user. The keys can be a string or anything that can be extracted from a string. The value can be either a simple value (like the ones of `item`), or a section.
 
 Translation in the code:
 
