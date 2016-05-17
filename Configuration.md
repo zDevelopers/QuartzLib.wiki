@@ -14,7 +14,7 @@ Using zLib, you transform this...
 final Achievement achievement;
 try
 {
-    achievement = Achievement.valueOf(MainPluginClass.getInstance().getConfig().getString("my_section.achievement", "OPEN_INVENTORY");
+    achievement = Achievement.valueOf(MainPluginClass.getInstance().getConfig().getString("my_section.achievement", "OPEN_INVENTORY"));
 }
 catch (IllegalArgumentException e)
 {
