@@ -290,6 +290,32 @@ public static class MapSection extends ConfigurationSection
 
 The [`ConfigurationMap<?, ?>`](https://jenkins.carrade.eu/job/zLib/javadoc/index.html?fr/zcraft/zlib/components/configuration/ConfigurationMap.html) objects implements the `Map<?,?>` and `Iterable<Map.Entry<?,?>>` interfaces, so you can list the values stored like this:
 ```java
-for (Map.Entry<String, MapSection> entry : Config.MAP)
+for (Map.Entry<String, MapSection> entry : Config.MAP.entrySet())
     // Do something...
 ```
+
+
+# The great and hidden powers of the Value Handlers
+
+So you have a class to handle your configuration. Nice. You put data types inside. You probably noticed you can use the basic data types just like Bukkit:
+
+```java
+public static ConfigurationItem<String> MY_STRING = item("my-string", "default value");
+public static ConfigurationItem<Boolean> MY_BOOLEAN = item("my-boolean", true);
+public static ConfigurationItem<Double> MY_DOUBLE = item("my-double", 42.69d);
+```
+
+But in fact, you can also write this:
+
+```java
+public static ConfigurationItem<Material> MY_MATERIAL = item("my-material", Material.NETHER_STAR);
+public static ConfigurationItem<Achievement> MY_ACHIEVEMENT = item("my-achievement", Achievement.OPEN_INVENTORY);
+```
+
+Or even this:
+
+```java
+public static ConfigurationItem<MyCustomObject> MY_OBJECT = item("my-object", new MyCustomObject("some default"));
+```
+
+This is where things get interesting.
