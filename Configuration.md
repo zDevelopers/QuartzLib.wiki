@@ -419,8 +419,37 @@ or:
     effect: fire resistance   # Required
     level: 2   # Defaults to 1
     splash: true   # Defaults to false
-    extended: true   # Defaults to false
-</pre>
+    extended: true   # Defaults to false</pre>
 <em>(<a href="https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/enchantments/Enchantment.html">Enchantment names</a> — <a href="https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/potion/PotionType.html">Potion effect names</a>)</em></td>
+</tr>
+<tr>
+    <td>
+        <strong>A <code>Potion</code>.</strong>
+    </td>
+    <td><pre lang="yaml">potion:
+    effect: fire resistance   # Required
+    level: 2   # Defaults to 1
+    splash: true   # Defaults to false
+    extended: true   # Defaults to false</pre>
+<em>(<a href="https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/potion/PotionType.html">Potion effect names</a>)</em></td>
+</tr>
+<tr>
+    <td>
+        <strong>A <code>DyeColor</code>.</strong><br />
+        <em>It's an enum so you can just use the name, but a support for old numeric codes was added.</em>
+    </td>
+    <td><pre lang="yaml">dye: yellow
+dye: 12</pre>
+<em>(<a href="https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/DyeColor.html">Dye names</a>)</em></td>
+</tr>
+<tr>
+    <td>
+        <strong>A <code>BannerMeta</code>.</strong>
+    </td>
+    <td><pre lang="yaml">banner:
+    color: black  # A DyeColor, see above
+    patterns: [{Pattern: hh,Color: 0},{Pattern: cs,Color: 15},{Pattern: hhb,Color: 1},{Pattern: ms,Color: 14},{Pattern: ts,Color: 15},{Pattern: bs,Color: 15},{Pattern: bo,Color: 15}]
+</pre>
+<em>(<a href="http://www.needcoolshoes.com/banner">Banner generator</a>; extract the values from the commands.)</em></td>
 </tr>
 </table>
