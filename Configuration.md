@@ -2,7 +2,7 @@ This component centralizes the configuration of your application, providing simp
 
 <table>
 <tr><td><strong>Documentation</strong></td><td><a href="http://jenkins.carrade.eu/job/zLib/javadoc/index.html?fr/zcraft/zlib/components/configuration/package-summary.html">JavaDoc</a></td></tr>
-<tr><td><strong>Loader class</strong><br /><small>(for <code>loadComponents</code>)</small></td><td><em>See below</em></td></tr>
+<tr><td><strong>Loader class</strong><br /><small>(for <code>loadComponents</code>)</small></td><td><em>Your configuration class (see below)</em></td></tr>
 </table>
 
 # The concept
