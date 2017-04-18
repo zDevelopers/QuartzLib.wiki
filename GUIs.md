@@ -62,3 +62,19 @@ private void close_gui()
 (see the javadoc to get a list of usable methods in GUIs; don't forget to check parent classes too!).
 
 The action methods can either take no argument, or the underlying `InventoryClickEvent`.
+
+
+## GUIs hierarchy
+
+If you use `Gui.open(player, new MyGUI());` and close the GUI, the GUI will be... well, closed. But if it was opened from
+another GUI, you may want to reopen this GUI (think of it like a sub-GUI). If you want this behaviour, open the GUI this way:
+
+```java
+Gui.open(player, new MyGUI(), parentGUI);
+```
+
+where `parentGUI` is a reference to another GUI, re-opened when the GUI is closed using it's method `close()`. As you will typically open sub-GUIs from the parent GUI, the code will look, most of the time, like this:
+
+```java
+Gui.open(player, new MyGUI(), this);
+```
