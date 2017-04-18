@@ -80,18 +80,18 @@ Ceci dit, la documentation ne vient pas de nulle part, vous en conviendrez. Elle
 
 #### `/command`
 
-File location|Content
+Localisation du fichier|Contenu
 -------------|-------
 —|Le message affiché quand les commandes sont appelées sans arguments est généré automatiquement sur la base:<ul><li>des sous-commandes (pour la ligne « Usage » en rouge);</li><li>de la valeur du champ `description` dans le fichier `plugin.yml`.</li></ul>
 
 #### `/command help`
 
-File location|Content
+Localisation du fichier|Contenu
 -------------|-------
 <code>help/<strong>command</strong>.txt</code>|Contient l'aide principal de la commande.<br /><ul><li>Les premières lignes contient l'introduction, affiché au dessus de la liste des commandes.</li><li>Les autres lignes contient l'aide pour chaque commande, suivant ce format: <pre>sous-commande:Aide de cette sous-commande</pre>L'ordre des sous-commandes est le même que celui dans la méthode `Commands.register`.
 
 #### `/command help subcommand`
 
-File location|Content
+Localisation du fichier|Contenu
 -------------|-------
 <code>help/<strong>command</strong>/<strong>subcommand</strong>.txt</code>|Contient l'aide de la sous-commande (préfixé avec le trait bleu), affiché sous le résumé d'utilisation de la commande.<br />Les lignes sont automatiquement découpées de manière à correspondre correctement au chat donc évitez les lignes de 55-60 characters si vous ne voulez pas supprimé le trait bleu.
