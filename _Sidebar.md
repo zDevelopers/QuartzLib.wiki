@@ -8,9 +8,11 @@
 
 - [[Commands]]
 - [[Configuration]]
+- [[I18n]]
 - [[GUIs]]
 - [[Sidebars]]
-- [[Workers]]  
+- [[Workers]]
+- [[NBT]]  
  
 
 **Tools**
