@@ -93,7 +93,7 @@ Gui.open(player, new MyGUI(), this);
 
 GUIs are frequently used to display a collection and do actions based on an item of this collection clicked.
 
-Explorer GUIs were created with this use in mind. They can display automaticlly paginated views of any collection, 1D (list) or 2D (plane).
+Explorer GUIs were created with this use in mind. They can display automatically paginated views of any collection, 1D (list) or 2D (plane).
 
 To get started, create a class extending `ExplorerGui<T>`. The class is parametrized with the data type you want to display — it can be any object, a team, a toast, a player, a block, really anything. In the following example we'll use a Toast (from the zToaster test/example plugin; you can see [the full source code here](https://github.com/zDevelopers/zToaster)).
 
@@ -191,6 +191,77 @@ protected boolean onPutItem(ItemStack item);
 This one is called when the player tries to place an item into the GUI. It must return either `true`, to accept the placement and consume the item in the player's cursor, or `false` to cancel the placement.
 
 You can find [in the javadoc](http://jenkins.carrade.eu/job/zLib/javadoc/index.html?fr/zcraft/zlib/components/gui/ExplorerGui.html) a whole lot of other methods to navigate into the GUI (`next()`, `previous()`, etc.).
+
+
+### Full explorer GUI example
+
+Here is a raw example of a GUI displaying all the `Material` in Minecraft; left-click gives one item; right-click gives a stack.
+
+```java
+public class MaterialsGUI extends ExplorerGui<Material>
+{
+    /**
+     * We define a title and a close button
+     */
+    @Override
+    protected void onUpdate()
+    {
+        setTitle(ChatColor.BLACK + "All the materials!");
+        setData(Material.values());
+
+        action("close", getSize() - 4, Material.BARRIER, "Close GUI");
+        setKeepHorizontalScrollingSpace(true);
+    }
+
+    /**
+     * A lore is added to the items because UX!
+     */
+    @Override
+    protected ItemStack getViewItem(Material material)
+    {
+        return new ItemStackBuilder(material)
+            .loreLine(ChatColor.GRAY, "Left-click to get one")
+            .loreLine(ChatColor.GRAY, "Right-click to get many")
+            .item();
+    }
+
+    /**
+     * This method is called when the close button is clicked
+     */
+    @GuiAction("close")
+    protected void close_gui()
+    {
+        close();
+    }
+
+    /**
+     * We override the picked-up item to give something without lore.
+     */
+    protected void getPickedUpItem(Material material)
+    {
+        return new ItemStack(material);
+    }
+
+    /**
+     * On right-click, we give an item with the amount set to the
+     * max stack size, if available.
+     */
+    protected void onRightClick(Material material)
+    {
+        final ItemStack item = new ItemStack(material);
+
+        if (item.getMaxStackSize() > 0)
+            item.setAmount(item.getMaxStackSize());
+
+        return item;
+    }
+}
+```
+It's now ready to be opened.
+
+```java
+Gui.open(player, new MaterialsGUI());
+```
 
 
 ## Updating GUIs
