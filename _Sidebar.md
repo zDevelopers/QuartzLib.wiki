@@ -28,8 +28,7 @@
 
 **Pour démarrer**
 
-- [Installation](https://github.com/zDevelopers/zLib/wiki/Installation-(FR))
-
+- [Installation](https://github.com/zDevelopers/zLib/wiki/Installation-(FR))  
  
 
 **Composants**
