@@ -110,12 +110,21 @@ Now, you must override a method to translate one of your objects into an `ItemSt
 @Override
 protected ItemStack getViewItem(Toast toast)
 {
-    // We here use a simple logic to display a cooked or raw pork based on a “cooked” toast property.
+    // We here use a simple logic to display a cooked or raw pork based on a
+    // “cooked” toast property.
     // But you can do anything you need here, as long as you return an ItemStack.
-    if(toast.getStatus().equals(Toast.CookingStatus.COOKED))
-        return new ItemStackBuilder(Material.GRILLED_PORK).title("Cooked toast #" + toast.getToastId()).item();
+    if (toast.getStatus().equals(Toast.CookingStatus.COOKED))
+    {
+        return new ItemStackBuilder(Material.GRILLED_PORK)
+                .title("Cooked toast #" + toast.getToastId())
+                .item();
+    }
     else
-        return new ItemStackBuilder(Material.PORK).title("Raw toast #" + toast.getToastId()).item();
+    {
+        return new ItemStackBuilder(Material.PORK)
+                .title("Raw toast #" + toast.getToastId())
+                .item();
+    }
 }
 ```
 
