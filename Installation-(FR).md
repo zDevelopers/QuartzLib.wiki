@@ -93,7 +93,7 @@ Actuellement, il n'y a qu'un moyen simple d'intégrer cette librairie. zLib four
 La méthode `loadComponents` est le moyen standard de charger les classes (composants) utilisées dans votre plugin. C'est un outil générique pour charger des composants apportés par zLib (GUI, sidebars ...), mais aussi les votres.
 Dans la documentation des composants de zLib, la classe à charger via cette méthode sera toujours donnée.
 
-#### À propos des méthodes remplacés (override) 
+#### À propos des méthodes remplacées (override) 
 
 zLib override la méthode `onLoad`.  
 Si vous l'utilisez, vous devez obligatoirement appeler `super.onLoad()` de la même manière que dans l'exemple ci-dessous. 
