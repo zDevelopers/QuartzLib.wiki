@@ -58,10 +58,19 @@ private void close_gui()
     close();
 }
 ```
-
 (see the javadoc to get a list of usable methods in GUIs; don't forget to check parent classes too!).
 
+If you really _really_ don't like annotations, the component will also look for a method named `action_<action name>`.  
 The action methods can either take no argument, or the underlying `InventoryClickEvent`.
+
+Finally, when an action is triggered and no associated method can be found, the following methods are called:
+```java
+protected void unknown_action(String name, int slot, ItemStack item, InventoryClickEvent event);
+protected void unknown_action(String name, int slot, ItemStack item);
+
+// To be exact, the first one calls the second in the default implementation.
+```
+You can override them to handle such cases.
 
 
 ## GUIs hierarchy
@@ -182,3 +191,49 @@ protected boolean onPutItem(ItemStack item);
 This one is called when the player tries to place an item into the GUI. It must return either `true`, to accept the placement and consume the item in the player's cursor, or `false` to cancel the placement.
 
 You can find [in the javadoc](http://jenkins.carrade.eu/job/zLib/javadoc/index.html?fr/zcraft/zlib/components/gui/ExplorerGui.html) a whole lot of other methods to navigate into the GUI (`next()`, `previous()`, etc.).
+
+
+## Updating GUIs
+
+From the inside, a GUI can be updated using it's `update()` method.
+
+There is also a method to update all opened GUIs of a given type. As example, if you have a GUI listing teams — let's call it `TeamsSelectorGUI` — and you want to update all GUIs in real time when a team is created or removed, call the following method when the teams list is updated:
+
+```java
+Gui.update(TeamsSelectorGUI.class);
+```
+Yes, it's that simple: all opened `TeamsSelectorGUI`-based GUIs will be updated without any user interaction.
+
+
+## Prompt GUIs
+
+Here is [another kind of GUI](http://jenkins.carrade.eu/job/zLib/javadoc/index.html?fr/zcraft/zlib/components/gui/PromptGui.html), used a bit differently. This one will open a sign the player will be able to fill, and
+return the text entered.
+
+It is meant to be used with a callback. Here's an example:
+
+```java
+// Opens a sign and calls the callback with the text entered when the
+// sign is closed
+PromptGui.prompt(player, new Callback<String>
+{
+    @Override
+    public void call(String lines)
+    {
+        // Do something
+    }
+});
+
+// Or with a default text from another GUI (typical use):
+PromptGui.prompt(player, new Callback<String>
+{
+    @Override
+    public void call(String lines)
+    {
+        // Do something
+    }
+}, initialContent, parentGUI);
+```
+
+**Notice**  
+Due to Minecraft limitations, _real signs are placed in the world_, in an empty spot somewhere far in the sky, in a chunk loaded for the player. The sign is then removed when closed. This sould not be a problem in most cases but if it is for you, don't use these prompts.
