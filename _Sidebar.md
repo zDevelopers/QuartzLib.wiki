@@ -8,6 +8,7 @@
 **Components**
 
 - [[Commands]]
+- [Commandes (FR)](https://github.com/zDevelopers/zLib/wiki/Commandes-(FR))
 - [[Configuration]]
 - [[I18n]]
 - [[GUIs]]
