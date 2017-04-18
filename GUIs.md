@@ -150,7 +150,7 @@ public void onUpdate()
 }
 ```
 
-But you can also — of course — handle clicks on items from the collection. For that you have two kind of methods, one for left clicks, and the other for right clicks.
+You can also — of course — handle clicks on items from the collection. For that you have three kind of methods, one for left clicks, one for right clicks, and the last for placements.
 
 ```java
 protected ItemStack getPickedUpItem(int x, int y);
