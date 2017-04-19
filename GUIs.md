@@ -1,4 +1,4 @@
-This component displays complexe Minecraft GUIs with ease.
+This component displays complex Minecraft GUIs with ease.
 
 <table>
 <tr><td><strong>Documentation</strong></td><td><a href="http://jenkins.carrade.eu/job/zLib/javadoc/index.html?fr/zcraft/zlib/components/gui/package-summary.html">JavaDoc</a></td></tr>
