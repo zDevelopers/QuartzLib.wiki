@@ -14,7 +14,8 @@
 - [[GUIs]]
 - [[Sidebars]]
 - [[Workers]]
-- [[NBT]]  
+- [[NBT]]
+- [[Custom components]]  
  
 
 **Tools**
