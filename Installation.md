@@ -34,7 +34,7 @@ Currently, the zLib requires **Java 7** or later, **Bukkit 1.8.3** or later. Thi
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-shade-plugin</artifactId>
-                    <version>2.3</version>
+                    <version>2.4</version>
                     <configuration>
                         <artifactSet>
                             <includes>
