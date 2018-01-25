@@ -32,7 +32,7 @@ Ce document vous explique comment intégrer zLib dans votre projet en utilisant 
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-shade-plugin</artifactId>
-                    <version>2.3</version>
+                    <version>2.4</version>
                     <configuration>
                         <artifactSet>
                             <includes>
