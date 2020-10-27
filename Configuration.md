@@ -370,7 +370,7 @@ your-custom-enum: a value</pre></td>
         <strong>A <code>Locale</code>.</strong><br />
         <em>Using <code><a href="http://docs.oracle.com/javase/7/docs/api/index.html?java/util/Locale.Builder.html">Locale.Builder</a>.setLanguageTag(String)</code></em>
     </td>
-    <td><pre lang="yaml">lang: fr_FR</pre></td>
+    <td><pre lang="yaml">lang: fr-FR</pre></td>
 </tr>
 <tr>
     <td>
@@ -401,21 +401,16 @@ or:
     type: cake block  # Only required field
     amount: 12  # Defaults to 0
     data: 1
-
     title: "The Lie"
     lore:
       - Line 1 of the lore
       - Line 2 of the lore
-
     glow: true  # Adds a fake enchant to have a glowing item
     hideAttributes: true  # Hides all the item attributes in the tooltip
-
     enchantments:
         damage_all: 2
         depth_strider: 3
-
     # Below: only for the Potion type
-
     effect: fire resistance   # Required
     level: 2   # Defaults to 1
     splash: true   # Defaults to false
@@ -448,8 +443,15 @@ dye: 12</pre>
     </td>
     <td><pre lang="yaml">banner:
     color: black  # A DyeColor, see above
-    patterns: [{Pattern: hh,Color: 0},{Pattern: cs,Color: 15},{Pattern: hhb,Color: 1},{Pattern: ms,Color: 14},{Pattern: ts,Color: 15},{Pattern: bs,Color: 15},{Pattern: bo,Color: 15}]
+    patterns:
+        - {Pattern: hh,Color: 0}
+        - {Pattern: cs,Color: 15}
+        - {Pattern: hhb,Color: 1}
+        - {Pattern: ms,Color: 14}
+        - {Pattern: ts,Color: 15}
+        - {Pattern: bs,Color: 15}
+        - {Pattern: bo,Color: 15}
 </pre>
-<em>(<a href="http://www.needcoolshoes.com/banner">Banner generator</a>; extract the values from the commands.)</em></td>
+<em>(<a href="http://www.needcoolshoes.com/banner">Banner generator</a>; extract the values from the commands. You can also write the JSON value directly: <code>[{Pattern: hh}, …]</code>.)</em></td>
 </tr>
 </table>
