@@ -9,7 +9,7 @@ Currently, QuartzLib requires **Java 8** or later, **Bukkit 1.15** or later. Thi
   
     ```xml
         <repository>
-            <id>QuartzLib</id>
+            <id>zdevelopers-quartzlib</id>
             <url>https://maven.zcraft.fr/QuartzLib</url>
         </repository>
     ```
@@ -68,8 +68,6 @@ Currently, QuartzLib requires **Java 8** or later, **Bukkit 1.15** or later. Thi
    ```bash
    mvn clean install
    ```
-
-You should also update your code, so your main class extends [`QuartzPlugin`](https://zdevelopers.github.io/QuartzLib/?fr/zcraft/quartzlib/core/QuartzPlugin.html) instead of `JavaPlugin`. No other changes are required. This will allow you to use directly some useful methods to load your plugin's components.  
 
 
 ## Library & components auto-loading
