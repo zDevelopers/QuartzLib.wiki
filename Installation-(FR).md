@@ -1,26 +1,26 @@
-Si vous utilisez Maven, zLib est très simple à mettre en place dans votre projet.
+Si vous utilisez Maven, QuartzLib est très simple à mettre en place dans votre projet.
 
-Actuellement, zLib requiert au minimum **Java 7** et **Bukkit 1.8.3**.
-Ce document vous explique comment intégrer zLib dans votre projet en utilisant **Maven** mais cela fonctionne aussi avec d'autres systèmes incluant le shading.
+Actuellement, zLib requiert au minimum **Java 8** et **Bukkit 1.15**.
+Ce document vous explique comment intégrer QuartzLib dans votre projet en utilisant **Maven** mais cela fonctionne aussi avec d'autres systèmes incluant le shading.
 
 ## Intégration de la librairie dans votre plugin
 
 1. Ajoutez notre dépôt Maven dans votre `pom.xml`.
 ```xml
         <repository>
-            <id>zDevelopers</id>
+            <id>zdevelopers-quartzlib</id>
             <url>http://maven.carrade.eu/artifactory/snapshots</url>
         </repository>
 ```
 2. Ajoutez zLib en tant que dépendance.
    
-```xml
+    ```xml
         <dependency>
             <groupId>fr.zcraft</groupId>
-            <artifactId>zlib</artifactId>
-            <version>0.99-SNAPSHOT</version>
+            <artifactId>quartzlib</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
         </dependency>
-```
+    ```
 
 3. Ajoutez le plugin Maven `maven-shade-plugin` au build de votre projet. Remplacez **`VOTRE.PACKAGE.ICI`** par votre package.
     
@@ -36,13 +36,13 @@ Ce document vous explique comment intégrer zLib dans votre projet en utilisant 
                     <configuration>
                         <artifactSet>
                             <includes>
-                                <include>fr.zcraft:zlib</include>
+                                <include>fr.zcraft:quartzlib</include>
                             </includes>
                         </artifactSet>
                         <relocations>
                             <relocation>
-                                <pattern>fr.zcraft.zlib</pattern>
-                                <shadedPattern>VOTRE.PACKAGE.ICI</shadedPattern>
+                                <pattern>fr.zcraft.quartzlib</pattern>
+                                <shadedPattern>YOUR.OWN.PACKAGE</shadedPattern>
                             </relocation>
                         </relocations>
                     </configuration>
@@ -69,19 +69,19 @@ Ce document vous explique comment intégrer zLib dans votre projet en utilisant 
 
 ## Chargement automatique de la librairie et des composants
 
-Actuellement, il n'y a qu'un moyen simple d'intégrer cette librairie. zLib fournis [sa propre version](http://jenkins.carrade.eu/job/zLib/javadoc/index.html?fr/zcraft/zlib/core/ZPlugin.html) de l'habituelle classe principale `JavaPlugin`. Cela permet de charger et décharger semi-automatiquement les composants et le noyau de zLib.
+Actuellement, il n'y a qu'un moyen simple d'intégrer cette librairie. QuartzLib fournis [sa propre version](https://zdevelopers.github.io/QuartzLib/?fr/zcraft/quartzlib/core/QuartzPlugin.html) de l'habituelle classe principale `JavaPlugin`. Cela permet de charger et décharger semi-automatiquement les composants et le noyau de QuartzLib.
 
-1. Dans votre classe principale, remplacez `extends JavaPlugin` par `extends ZPlugin` (en important `ZPlugin` depuis `fr.zcraft.zlib.core.ZPlugin`).
+1. Dans votre classe principale, remplacez `extends JavaPlugin` par `extends QuartzPlugin` (en important `QuartzPlugin` depuis `fr.zcraft.quartzlib.core.QuartzPlugin`).
 
 ```java
-    import fr.zcraft.zlib.core.ZPlugin;
+    import fr.zcraft.quartzlib.core.QuartzPlugin;
     
-    public class Toaster extends ZPlugin
+    public class Toaster extends QuartzPlugin
     {
         // ...
     }
 ```
-2. Dans votre `onEnable()`, utilisez la méthode [loadComponents()](http://jenkins.carrade.eu/job/zLib/javadoc/index.html?fr/zcraft/zlib/core/ZPlugin.html) pour charger les composants que vous voulez utiliser.
+2. Dans votre `onEnable()`, utilisez la méthode [loadComponents()](https://zdevelopers.github.io/QuartzLib/fr/zcraft/quartzlib/core/QuartzPlugin.html#loadComponents-java.lang.Class...-) pour charger les composants que vous voulez utiliser.
 
 ```java
     @Override
@@ -90,13 +90,14 @@ Actuellement, il n'y a qu'un moyen simple d'intégrer cette librairie. zLib four
         loadComponents(Gui.class, Commands.class, SidebarScoreboard.class);
     }
 ```
-La méthode `loadComponents` est le moyen standard de charger les classes (composants) utilisées dans votre plugin. C'est un outil générique pour charger des composants apportés par zLib (GUI, sidebars ...), mais aussi les votres.
-Dans la documentation des composants de zLib, la classe à charger via cette méthode sera toujours donnée.
+
+La méthode `loadComponents` est le moyen standard de charger les classes (composants) utilisées dans votre plugin. C'est un outil générique pour charger des composants apportés par QuartzLib (GUI, sidebars ...), mais aussi les votres.
+Dans la documentation des composants de QuartzLib, la classe à charger via cette méthode sera toujours donnée.
 
 #### À propos des méthodes remplacées (override) 
 
-zLib override la méthode `onLoad`.  
-Si vous l'utilisez, vous devez obligatoirement appeler `super.onLoad()` de la même manière que dans l'exemple ci-dessous. 
+QuartzLib surcharge la méthode `onLoad`.  
+Si vous l'utilisez, vous devez obligatoirement appeler `super.onLoad()` comme ci-dessous. 
 
 ```java
     @Override
