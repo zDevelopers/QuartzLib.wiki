@@ -94,4 +94,4 @@ Localisation du fichier|Contenu
 
 Localisation du fichier|Contenu
 -------------|-------
-<code>help/<strong>command</strong>/<strong>subcommand</strong>.txt</code>|Contient l'aide de la sous-commande (préfixé avec le trait bleu), affiché sous le résumé d'utilisation de la commande.<br />Les lignes sont automatiquement découpées de manière à correspondre correctement au chat donc évitez les lignes de 55-60 characters si vous ne voulez pas supprimé le trait bleu.
+<code>help/<strong>command</strong>/<strong>subcommand</strong>.txt</code>|Contient l'aide de la sous-commande (préfixé avec le trait bleu), affiché sous le résumé d'utilisation de la commande.<br />Les lignes sont automatiquement découpées de manière à correspondre correctement au chat donc évitez les lignes de 55-60 characters si vous ne voulez pas supprimer le trait bleu.
